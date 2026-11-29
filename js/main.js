@@ -264,14 +264,29 @@ document.addEventListener("DOMContentLoaded", () => {
       });
 
       if (storyCounter) {
-        storyCounter.textContent = `ANGLE 0${activeStory + 1} OF 0${total}`;
+        const cur = String(activeStory + 1).padStart(2, "0");
+        const max = String(total).padStart(2, "0");
+        storyCounter.textContent = `ANGLE ${cur} OF ${max}`;
       }
     }
 
-    storyPills.forEach((pill) => {
+    storyPills.forEach((pill, i) => {
       pill.addEventListener("click", () => {
         const idx = Number.parseInt(pill.dataset.storyIndex || "0", 10);
         setStoryAngle(idx);
+      });
+      pill.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowRight") {
+          event.preventDefault();
+          const next = storyPills[(i + 1) % storyPills.length];
+          next.focus();
+          setStoryAngle(i + 1);
+        } else if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          const prev = storyPills[(i - 1 + storyPills.length) % storyPills.length];
+          prev.focus();
+          setStoryAngle(i - 1);
+        }
       });
     });
 
@@ -404,6 +419,14 @@ document.addEventListener("DOMContentLoaded", () => {
       if (event.target === projectModal) {
         closeProjectModal();
       }
+    });
+
+    document.querySelectorAll(".project-card .project-schematic").forEach((schematic) => {
+      schematic.style.cursor = "pointer";
+      schematic.addEventListener("click", () => {
+        const previewBtn = schematic.closest(".project-card")?.querySelector(".project-preview-btn");
+        previewBtn?.click();
+      });
     });
   }
 

@@ -740,107 +740,154 @@ ul {
   border-bottom-color: var(--accent-blue);
 }
 
-/* Hero Portrait Frame with Orbital Ring */
-.hero-dossier {
+/* Hero Portrait Showcase — Minimal SpaceX-Inspired Frame (No Text/Degree Clutter) */
+.portrait-showcase {
   position: relative;
-  padding: 1.35rem;
-  border-radius: var(--radius-lg);
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-lg), var(--glow-blue);
-  backdrop-filter: blur(16px);
-  transform-style: preserve-3d;
-  transition: transform 0.25s ease, border-color var(--transition);
-}
-
-.hero-dossier-header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  margin-bottom: 0.9rem;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.12em;
-  color: var(--text-muted);
+  justify-content: center;
+  padding: 1.5rem;
+  transform-style: preserve-3d;
+  transition: transform 0.28s ease;
 }
 
-.orbital-badge {
-  color: var(--accent-blue);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-}
-
-.portrait-orbit-wrap {
+.portrait-orbit-outer {
   position: relative;
+  width: min(390px, 100%);
+  aspect-ratio: 4 / 5;
+  padding: 12px;
+  border-radius: 28px;
+  background: linear-gradient(
+    145deg,
+    rgba(78, 168, 255, 0.24) 0%,
+    rgba(12, 22, 42, 0.6) 50%,
+    rgba(56, 189, 248, 0.22) 100%
+  );
+  border: 1px solid rgba(78, 168, 255, 0.38);
+  box-shadow:
+    0 28px 70px rgba(2, 6, 18, 0.72),
+    0 0 42px rgba(78, 168, 255, 0.16);
+}
+
+[data-theme="light"] .portrait-orbit-outer {
+  background: linear-gradient(
+    145deg,
+    rgba(29, 95, 214, 0.16) 0%,
+    rgba(255, 255, 255, 0.92) 50%,
+    rgba(2, 132, 199, 0.18) 100%
+  );
+  box-shadow:
+    0 22px 50px rgba(10, 20, 40, 0.14),
+    0 0 32px rgba(29, 95, 214, 0.12);
+}
+
+/* Precision Aerospace Corner Reticles */
+.portrait-orbit-outer::before,
+.portrait-orbit-outer::after {
+  content: "";
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+  border-color: var(--accent-cyan);
+  border-style: solid;
+  opacity: 0.78;
+}
+
+.portrait-orbit-outer::before {
+  top: -7px;
+  left: -7px;
+  border-width: 2px 0 0 2px;
+  border-top-left-radius: 10px;
+}
+
+.portrait-orbit-outer::after {
+  bottom: -7px;
+  right: -7px;
+  border-width: 0 2px 2px 0;
+  border-bottom-right-radius: 10px;
 }
 
 .portrait-orbit-ring {
   position: absolute;
-  inset: -8px;
-  border-radius: calc(var(--radius-md) + 6px);
-  border: 1px dashed rgba(78, 168, 255, 0.35);
+  inset: -16px;
+  border-radius: 36px;
+  border: 1px dashed rgba(78, 168, 255, 0.28);
   pointer-events: none;
-  animation: orbitPulse 8s linear infinite;
+  animation: orbitPulse 7s ease-in-out infinite;
 }
 
 @keyframes orbitPulse {
   0%, 100% {
-    border-color: rgba(78, 168, 255, 0.22);
+    opacity: 0.45;
+    transform: scale(1);
   }
   50% {
-    border-color: rgba(56, 189, 248, 0.55);
+    opacity: 0.9;
+    transform: scale(1.012);
   }
 }
 
 .portrait-frame {
   position: relative;
-  border-radius: var(--radius-md);
+  width: 100%;
+  height: 100%;
+  border-radius: 18px;
   overflow: hidden;
-  aspect-ratio: 4 / 5;
-  background: #e9eef5;
-  border: 1px solid var(--border-strong);
+  background: radial-gradient(circle at 50% 30%, #f3f6fb 0%, #dce6f5 100%);
+  border: 1px solid rgba(148, 179, 219, 0.28);
+}
+
+/* Soft edge vignette blends white studio edges seamlessly into the navy aerospace frame */
+.portrait-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 38px rgba(5, 10, 20, 0.42),
+    inset 0 -36px 48px rgba(5, 10, 20, 0.35);
+}
+
+[data-theme="light"] .portrait-frame::after {
+  box-shadow:
+    inset 0 0 26px rgba(10, 20, 40, 0.14),
+    inset 0 -24px 36px rgba(10, 20, 40, 0.12);
 }
 
 .portrait-frame img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center top;
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  object-position: center 12%;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.hero-dossier:hover .portrait-frame img {
+.portrait-showcase:hover .portrait-frame img {
   transform: scale(1.03);
 }
 
-.dossier-meta {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.75rem;
-  margin-top: 1rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--border-subtle);
-}
-
-.dossier-stat {
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-}
-
-.dossier-stat-label {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--text-muted);
-}
-
-.dossier-stat-value {
-  font-size: 0.88rem;
-  font-weight: 600;
+/* Manifesto Quote Block (Eileen Gu & SpaceX Spirit) */
+.ethos-quote {
+  margin: 0 0 1.65rem;
+  padding: 0.95rem 1.2rem;
+  border-left: 3px solid var(--accent-blue);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--accent-blue-soft);
   color: var(--text-primary);
+  font-size: 0.96rem;
+  line-height: 1.65;
+}
+
+.ethos-quote cite {
+  display: block;
+  margin-top: 0.35rem;
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-blue);
 }
 
 /* Telemetry Strip */
@@ -1795,7 +1842,8 @@ ul {
   aspect-ratio: 16 / 10;
   border-radius: var(--radius-md);
   border: 1px dashed var(--border-strong);
-  background: radial-gradient(circle at 50% 35%, rgba(56, 189, 248, 0.16), rgba(6, 12, 26, 0.92));
+  background: radial-gradient(circle at 50% 35%, rgba(56, 189, 248, 0.2), rgba(6, 12, 26, 0.94));
+  color: #f1f6fc;
   padding: 1.35rem;
   display: flex;
   flex-direction: column;
@@ -1803,6 +1851,37 @@ ul {
   justify-content: center;
   text-align: center;
   gap: 0.75rem;
+}
+
+.video-slot .media-slot-title {
+  color: #f1f6fc;
+}
+
+.video-slot .media-slot-hint {
+  color: #b6c8e0;
+}
+
+.cert-thumb--placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 1.25rem;
+  text-align: center;
+  background: radial-gradient(circle at 50% 30%, rgba(78, 168, 255, 0.18), rgba(6, 12, 26, 0.95));
+  color: #f1f6fc;
+}
+
+.cert-thumb--placeholder i {
+  font-size: 2rem;
+  color: #4ea8ff;
+}
+
+.cert-thumb--placeholder span {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: #b6c8e0;
 }
 
 .video-play-badge {
@@ -2222,10 +2301,11 @@ ul {
     grid-column: span 1;
   }
 
-  .hero-dossier {
+  .portrait-showcase {
     width: 100%;
-    max-width: 410px;
+    max-width: 390px;
     margin: 0 auto;
+    padding: 0.75rem;
   }
 
   .case-sidebar {
@@ -2392,8 +2472,12 @@ ul {
     font-size: 0.84rem;
   }
 
-  .hero-dossier {
-    padding: 1rem;
+  .portrait-showcase {
+    padding: 0.5rem;
+  }
+
+  .portrait-orbit-ring {
+    inset: -10px;
   }
 
   .telemetry-strip,
