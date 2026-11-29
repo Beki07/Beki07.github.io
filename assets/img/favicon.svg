@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Belkis Akaichi Monogram">
+  <defs>
+    <linearGradient id="aeroBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#3B82F6"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#060B16"/>
+  <rect x="3" y="3" width="58" height="58" rx="11" fill="none" stroke="url(#aeroBlue)" stroke-width="1.5" stroke-opacity="0.78"/>
+  <path d="M18 46L32 14L46 46" fill="none" stroke="#F1F5F9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M22.5 36.5H41.5" stroke="url(#aeroBlue)" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="32" cy="14" r="2.8" fill="#38BDF8"/>
+</svg>

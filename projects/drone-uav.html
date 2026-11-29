@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lightweight Compact Drone (&lt; 1 kg) | Belkis Akaichi</title>
+  <meta name="description" content="Case study: Sub-1 kg compact drone designed and simulated using SolidWorks and Arduino, focused on aerodynamic stability and control.">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("portfolio-theme");
+        if (saved === "light" || saved === "dark") document.documentElement.setAttribute("data-theme", saved);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <canvas id="starfieldCanvas" class="starfield-canvas" aria-hidden="true"></canvas>
+  <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-bar" id="scrollProgressBar"></div></div>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="../index.html#home" class="brand">
+        <span class="brand-mark" aria-hidden="true">BA</span>
+        <span>Belkis Akaichi<span class="brand-sub">Case Study 03</span></span>
+      </a>
+      <nav class="nav-desktop" aria-label="Case study navigation">
+        <a href="../index.html#projects" class="nav-link active">All Projects</a>
+        <a href="teknofest-rocket.html" class="nav-link">Teknofest Rocket</a>
+        <a href="thermoelectric-cooling.html" class="nav-link">Thermal Cooler</a>
+        <a href="astronomy-optics.html" class="nav-link">Optics Research</a>
+      </nav>
+      <div class="header-actions">
+        <a href="../assets/docs/Belkis_Akaichi_CV.pdf" class="btn btn--secondary btn--sm" download>
+          <i class="fas fa-file-arrow-down" aria-hidden="true"></i><span>CV</span>
+        </a>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle dark/light mode">
+          <i class="fas fa-sun" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="case-hero">
+      <div class="container">
+        <a href="../index.html#projects" class="breadcrumb">
+          <i class="fas fa-arrow-left" aria-hidden="true"></i>
+          <span>Back to Engineering Projects</span>
+        </a>
+        <span class="section-eyebrow">Case Study 03 // Robotics &amp; Embedded Control</span>
+        <h1 class="hero-title" style="margin-top: 0.5rem;">Lightweight <span>Compact Drone</span> (&lt; 1 kg)</h1>
+        <p class="hero-lead">
+          Structural CAD design and embedded control simulation of a compact multirotor airframe engineered below 1 kg total mass for aerodynamic stability.
+        </p>
+
+        <div class="case-meta-grid">
+          <div class="telemetry-card">
+            <div class="dossier-stat-label">Timeline</div>
+            <div class="telemetry-value" style="font-size: 1.05rem;">01 Jul 2022 – 31 Aug 2022</div>
+          </div>
+          <div class="telemetry-card">
+            <div class="dossier-stat-label">Mass Target</div>
+            <div class="telemetry-value" style="font-size: 1.05rem;">Under 1.0 kg</div>
+          </div>
+          <div class="telemetry-card">
+            <div class="dossier-stat-label">Core Tools</div>
+            <div class="telemetry-value" style="font-size: 1.05rem;">SolidWorks &amp; Arduino</div>
+          </div>
+          <div class="telemetry-card">
+            <div class="dossier-stat-label">Focus Area</div>
+            <div class="telemetry-value" style="font-size: 1.05rem;">Stability &amp; Control</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container case-layout">
+        <article class="case-article">
+          <div class="case-block">
+            <h2>1. Project Objectives</h2>
+            <p>
+              Design and simulate a compact UAV platform adhering to a strict sub-1 kg frame mass budget while maintaining predictable aerodynamic stability and responsive closed-loop attitude control.
+            </p>
+          </div>
+
+          <div class="case-block">
+            <h2>2. Methodology</h2>
+            <ul class="bullet-list">
+              <li>Modeled a compact, weight-constrained airframe geometry in SolidWorks to minimize structural mass while preserving motor-arm stiffness.</li>
+              <li>Integrated Arduino-based embedded control logic to govern motor actuation and stabilize attitude perturbations in simulation.</li>
+              <li>Iterated center-of-gravity placement and arm symmetry to support aerodynamic stability.</li>
+            </ul>
+          </div>
+
+          <div class="case-block">
+            <h2>3. Personal Contribution</h2>
+            <p>
+              Independently designed the SolidWorks airframe and developed the Arduino flight-control simulation workflow focusing on aerodynamic stability and control responsiveness.
+            </p>
+          </div>
+
+          <div class="case-block">
+            <h2>4. Technical Results</h2>
+            <p>
+              Successfully produced a virtual lightweight frame concept under 1 kg with simulated stabilization control. Verified test metrics can be added below:
+            </p>
+            <ul class="bullet-list" style="margin-top: 0.75rem;">
+              <li><strong>Frame Mass / AUW:</strong> Verified under 1 kg design constraint <span class="placeholder-note">[PLACEHOLDER: Exact CAD mass in grams]</span></li>
+              <li><strong>Flight Endurance / Thrust-to-Weight:</strong> <span class="placeholder-note">[PLACEHOLDER: Insert simulated hover time &amp; TWR]</span></li>
+            </ul>
+          </div>
+
+          <div class="case-block">
+            <h2>5. Schematics &amp; Engineering Visuals</h2>
+            <div class="media-placeholder-box">
+              <svg viewBox="0 0 420 150" fill="none" aria-hidden="true">
+                <line x1="130" y1="35" x2="290" y2="115" stroke="#94A3B8" stroke-width="3.5" stroke-linecap="round"/>
+                <line x1="290" y1="35" x2="130" y2="115" stroke="#94A3B8" stroke-width="3.5" stroke-linecap="round"/>
+                <rect x="182" y="55" width="56" height="40" rx="7" fill="#0B1933" stroke="#38BDF8" stroke-width="2"/>
+                <circle cx="130" cy="35" r="22" stroke="#4EA8FF" stroke-width="1.6" stroke-dasharray="4 3"/>
+                <circle cx="290" cy="35" r="22" stroke="#4EA8FF" stroke-width="1.6" stroke-dasharray="4 3"/>
+                <circle cx="130" cy="115" r="22" stroke="#4EA8FF" stroke-width="1.6" stroke-dasharray="4 3"/>
+                <circle cx="290" cy="115" r="22" stroke="#4EA8FF" stroke-width="1.6" stroke-dasharray="4 3"/>
+                <text x="189" y="79" fill="#8EC8FF" font-family="JetBrains Mono, monospace" font-size="9">ARDUINO</text>
+              </svg>
+              <span class="placeholder-note">[PLACEHOLDER: Upload SolidWorks frame render &amp; Arduino control flowchart]</span>
+            </div>
+          </div>
+        </article>
+
+        <aside class="case-sidebar">
+          <div class="card">
+            <div class="card-kicker">Software &amp; Hardware</div>
+            <h3 class="card-title">Engineering Stack</h3>
+            <div class="skill-tags">
+              <span class="tag tag--accent">SolidWorks</span>
+              <span class="tag tag--accent">Arduino</span>
+              <span class="tag">Control Systems</span>
+              <span class="tag">Lightweight Structures</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-kicker">Deliverables &amp; Links</div>
+            <h3 class="card-title">Code &amp; CAD</h3>
+            <div style="display: flex; flex-direction: column; gap: 0.75rem; margin-top: 0.75rem;">
+              <span class="placeholder-note">[PLACEHOLDER: GitHub Arduino Repo URL]</span>
+              <span class="placeholder-note">[PLACEHOLDER: SolidWorks STEP / Drawing]</span>
+            </div>
+          </div>
+
+          <a href="astronomy-optics.html" class="btn btn--primary" style="width: 100%;">
+            <span>Next: Optics Research</span>
+            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="currentYear">2026</span> Belkis Akaichi · Case Study 03</p>
+      <a href="../index.html#projects">Return to Portfolio</a>
+    </div>
+  </footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>

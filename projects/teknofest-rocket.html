@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teknofest Rocket Project (A2 Category) | Belkis Akaichi</title>
+  <meta name="description" content="Case study: Teknofest 2025 A2 Category rocket engine-section engineering — thrust analysis, engine performance, and MATLAB/Simulink & CFD simulations.">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("portfolio-theme");
+        if (saved === "light" || saved === "dark") document.documentElement.setAttribute("data-theme", saved);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <canvas id="starfieldCanvas" class="starfield-canvas" aria-hidden="true"></canvas>
+  <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-bar" id="scrollProgressBar"></div></div>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="../index.html#home" class="brand">
+        <span class="brand-mark" aria-hidden="true">BA</span>
+        <span>Belkis Akaichi<span class="brand-sub">Case Study 01</span></span>
+      </a>
+      <nav class="nav-desktop" aria-label="Case study navigation">
+        <a href="../index.html#projects" class="nav-link active">All Projects</a>
+        <a href="thermoelectric-cooling.html" class="nav-link">Thermal Cooler</a>
+        <a href="drone-uav.html" class="nav-link">Compact UAV</a>
+        <a href="astronomy-optics.html" class="nav-link">Optics Research</a>
+      </nav>
+      <div class="header-actions">
+        <a href="../assets/docs/Belkis_Akaichi_CV.pdf" class="btn btn--secondary btn--sm" download>
+          <i class="fas fa-file-arrow-down" aria-hidden="true"></i><span>CV</span>
+        </a>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle dark/light mode">
+          <i class="fas fa-sun" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="case-hero">
+      <div class="container">
+        <a href="../index.html#projects" class="breadcrumb">
+          <i class="fas fa-arrow-left" aria-hidden="true"></i>
+          <span>Back to Engineering Projects</span>
+        </a>
+        <span class="section-eyebrow">Case Study 01 // Aerospace &amp; Propulsion</span>
+        <h1 class="hero-title" style="margin-top: 0.5rem;">Teknofest Rocket Project <span>(A2 Category)</span></h1>
+        <p class="hero-lead">
+          Engine-section engineering and propulsion simulation for Dogus University's entry in the Teknofest 2025 A2 Category Rocket Competition at Atatürk Airport, Istanbul.
+        </p>
+
+        <div class="case-meta-grid">
+          <div class="telemetry-card">
+            <div class="dossier-stat-label">Timeline</div>
+            <div class="telemetry-value" style="font-size: 1.05rem;">01 Oct 2024 – 21 Sep 2025</div>
+          </div>
+          <div class="telemetry-card">
+            <div class="dossier-stat-label">Subsystem</div>
+            <div class="telemetry-value" style="font-size: 1.05rem;">Engine Section</div>
+          </div>
+          <div class="telemetry-card">
+            <div class="dossier-stat-label">Core Tools</div>
+            <div class="telemetry-value" style="font-size: 1.05rem;">MATLAB/Simulink &amp; CFD</div>
+          </div>
+          <div class="telemetry-card">
+            <div class="dossier-stat-label">Competition Venue</div>
+            <div class="telemetry-value" style="font-size: 1.05rem;">Atatürk Airport, Istanbul</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container case-layout">
+        <article class="case-article">
+          <div class="case-block">
+            <h2>1. Project Objectives</h2>
+            <p>
+              Support the propulsion and engine-section development for the university's A2-category Teknofest 2025 competition rocket. The primary objective was to characterize engine thrust behavior, evaluate propulsion efficiency under competition flight envelopes, and validate control simulation models prior to system integration.
+            </p>
+          </div>
+
+          <div class="case-block">
+            <h2>2. Methodology</h2>
+            <ul class="bullet-list">
+              <li>Constructed parametric thrust and propulsion performance profiles to evaluate expected impulse and burn behavior.</li>
+              <li>Executed computational fluid dynamics (CFD) evaluations to examine internal flow behavior and propulsion performance characteristics.</li>
+              <li>Built and tested control-system simulation loops in MATLAB/Simulink to analyze dynamic response against propulsion outputs.</li>
+              <li>Collaborated across university sub-teams to align engine-section assumptions with airframe mass and recovery constraints.</li>
+            </ul>
+          </div>
+
+          <div class="case-block">
+            <h2>3. Personal Contribution</h2>
+            <p>
+              Worked directly within the university rocket team's <strong>engine section</strong>, concentrating on thrust analysis, engine performance evaluation, and control simulation development using MATLAB/Simulink and CFD tools.
+            </p>
+            <p style="margin-top: 0.75rem;">
+              <span class="placeholder-note">[PLACEHOLDER: Specify exact subsystem deliverables authored by you, e.g., Simulink block diagrams or CFD boundary-condition setup]</span>
+            </p>
+          </div>
+
+          <div class="case-block">
+            <h2>4. Technical Results &amp; Verification</h2>
+            <p>
+              Completed propulsion performance and control simulation studies supporting the Teknofest 2025 A2 competition cycle. Quantitative telemetry figures are reserved below for verified values you wish to publish:
+            </p>
+            <ul class="bullet-list" style="margin-top: 0.75rem;">
+              <li><strong>Target Apogee / Motor Class:</strong> <span class="placeholder-note">[PLACEHOLDER: Insert A2 competition target altitude &amp; motor impulse class]</span></li>
+              <li><strong>Peak / Average Thrust:</strong> <span class="placeholder-note">[PLACEHOLDER: Insert verified simulated or static-test thrust metrics]</span></li>
+              <li><strong>Competition Milestone / Outcome:</strong> <span class="placeholder-note">[PLACEHOLDER: Insert PDR/CDR score or flight status at Atatürk Airport]</span></li>
+            </ul>
+          </div>
+
+          <div class="case-block">
+            <h2>5. Schematics &amp; Engineering Visuals</h2>
+            <div class="media-placeholder-box">
+              <svg viewBox="0 0 420 150" fill="none" aria-hidden="true">
+                <line x1="20" y1="75" x2="400" y2="75" stroke="#94A3B8" stroke-opacity="0.3" stroke-dasharray="5 5"/>
+                <path d="M110 55H290L355 75L290 95H110L88 112H66L82 90V60L66 38H88L110 55Z" stroke="#4EA8FF" stroke-width="2.2" fill="rgba(78,168,255,0.1)"/>
+                <rect x="118" y="61" width="58" height="28" rx="3" stroke="#38BDF8" stroke-width="1.5"/>
+                <text x="125" y="79" fill="#8EC8FF" font-family="JetBrains Mono, monospace" font-size="10">MOTOR</text>
+                <text x="192" y="79" fill="#F1F5F9" font-family="JetBrains Mono, monospace" font-size="10">AVIONICS &amp; CONTROL</text>
+              </svg>
+              <span class="placeholder-note">[PLACEHOLDER: Upload thrust-time curve, CFD velocity contour, or rocket CAD/competition photo]</span>
+            </div>
+          </div>
+        </article>
+
+        <aside class="case-sidebar">
+          <div class="card">
+            <div class="card-kicker">Software &amp; Tools</div>
+            <h3 class="card-title">Engineering Stack</h3>
+            <div class="skill-tags">
+              <span class="tag tag--accent">MATLAB</span>
+              <span class="tag tag--accent">Simulink</span>
+              <span class="tag">CFD Simulation Tools</span>
+              <span class="tag">Propulsion Modeling</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-kicker">Deliverables &amp; Links</div>
+            <h3 class="card-title">Reports &amp; Code</h3>
+            <div style="display: flex; flex-direction: column; gap: 0.75rem; margin-top: 0.75rem;">
+              <span class="placeholder-note">[PLACEHOLDER: GitHub Repository URL]</span>
+              <span class="placeholder-note">[PLACEHOLDER: Technical Design Report PDF]</span>
+            </div>
+          </div>
+
+          <a href="thermoelectric-cooling.html" class="btn btn--primary" style="width: 100%;">
+            <span>Next: Thermoelectric Cooler</span>
+            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="currentYear">2026</span> Belkis Akaichi · Case Study 01</p>
+      <a href="../index.html#projects">Return to Portfolio</a>
+    </div>
+  </footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>
