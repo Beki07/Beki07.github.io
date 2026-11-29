@@ -103,11 +103,12 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--nav-height) + 18px);
+  overflow-x: clip;
 }
 
 body {
   position: relative;
-  min-height: 100vh;
+  min-height: 100dvh;
   background-color: var(--bg-primary);
   background-image:
     radial-gradient(ellipse 80% 50% at 50% -10%, rgba(56, 189, 248, 0.11), transparent 65%),
@@ -119,7 +120,7 @@ body {
   font-size: 16px;
   line-height: 1.68;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
   transition: background-color 0.35s ease, color 0.35s ease;
 }
 
@@ -1749,10 +1750,52 @@ ul {
 }
 
 /* ==========================================================================
-   RESPONSIVE BREAKPOINTS
+   RESPONSIVE BREAKPOINTS (ALL SCREEN SIZES: 320px -> 2560px+)
    ========================================================================== */
 
-@media (max-width: 1060px) {
+/* Large Desktops & Ultrawide Screens */
+@media (min-width: 1440px) {
+  :root {
+    --container-max: min(1340px, 90vw);
+  }
+
+  .cert-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .hero {
+    padding: calc(var(--nav-height) + 5.5rem) 0 6rem;
+  }
+
+  .section {
+    padding: 6.25rem 0;
+  }
+}
+
+@media (min-width: 1800px) {
+  :root {
+    --container-max: min(1500px, 86vw);
+  }
+
+  body {
+    font-size: 17px;
+  }
+}
+
+/* Compact Laptops (tighten nav before collapsing) */
+@media (max-width: 1240px) {
+  .nav-link {
+    padding: 0.42rem 0.55rem;
+    font-size: 0.84rem;
+  }
+
+  .header-inner {
+    gap: 1rem;
+  }
+}
+
+/* Tablets & Small Laptops */
+@media (max-width: 1120px) {
   .nav-desktop {
     display: none;
   }
@@ -1761,16 +1804,28 @@ ul {
     display: inline-flex;
   }
 
+  .mobile-drawer {
+    height: calc(100dvh - var(--nav-height));
+    padding-bottom: calc(2rem + env(safe-area-inset-bottom));
+  }
+
   .hero-grid,
   .about-layout,
   .cv-banner,
   .contact-grid,
   .case-layout {
     grid-template-columns: 1fr;
+    gap: 2.25rem;
   }
 
   .hero-dossier {
-    max-width: 390px;
+    width: 100%;
+    max-width: 410px;
+    margin: 0 auto;
+  }
+
+  .case-sidebar {
+    position: static;
   }
 
   .cv-actions {
@@ -1783,9 +1838,22 @@ ul {
   }
 }
 
-@media (max-width: 720px) {
+/* Portrait Tablets & Large Phones */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 1.15rem;
+  }
+
+  .hero {
+    padding: calc(var(--nav-height) + 2.5rem) 0 3.5rem;
+  }
+
   .section {
-    padding: 4rem 0;
+    padding: 3.75rem 0;
+  }
+
+  .section-header {
+    margin-bottom: 2rem;
   }
 
   .grid-2,
@@ -1794,14 +1862,205 @@ ul {
     grid-template-columns: 1fr;
   }
 
+  .project-meta,
+  .project-footer {
+    flex-wrap: wrap;
+  }
+
   .telemetry-strip,
   .case-meta-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .contact-item {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .cv-banner {
+    padding: 1.5rem;
+  }
+
+  .cv-actions {
+    width: 100%;
+  }
+
+  .cv-actions .btn {
+    width: 100%;
+  }
+}
+
+/* Standard & Compact Smartphones (320px - 540px) */
+@media (max-width: 540px) {
+  :root {
+    --nav-height: 66px;
+  }
+
+  .container {
+    padding: 0 1rem;
+  }
+
+  .header-inner {
+    gap: 0.65rem;
+  }
+
+  .brand {
+    min-width: 0;
+    gap: 0.55rem;
+    font-size: 0.96rem;
+  }
+
+  .brand-mark {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    font-size: 0.72rem;
+  }
+
+  .brand-sub {
+    font-size: 0.62rem;
+    letter-spacing: 0.05em;
+  }
+
+  .header-actions {
+    gap: 0.45rem;
+    flex-shrink: 0;
+  }
+
+  .header-actions .btn--sm {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.78rem;
+  }
+
+  .icon-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .hero-title {
+    font-size: clamp(1.85rem, 7.2vw, 2.5rem);
+  }
+
+  .hero-role {
+    font-size: 1.02rem;
+  }
+
+  .hero-lead,
+  .section-subtitle {
+    font-size: 0.96rem;
+  }
+
+  .hero-status {
+    font-size: 0.7rem;
+    padding: 0.35rem 0.75rem;
+  }
+
+  .focus-switcher {
+    padding: 0.85rem;
+  }
+
+  .focus-tab {
+    font-size: 0.7rem;
+    padding: 0.35rem 0.65rem;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .hero-links {
+    gap: 0.75rem 1.15rem;
+    font-size: 0.84rem;
+  }
+
+  .hero-dossier {
+    padding: 1rem;
+  }
+
+  .telemetry-strip,
+  .case-meta-grid,
+  .cert-grid,
+  .lang-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .logo-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card {
+    padding: 1.25rem;
+  }
+
+  .project-card {
+    padding: 0;
+  }
+
+  .project-schematic {
+    height: 165px;
+    padding: 0.9rem;
+  }
+
+  .project-body {
+    padding: 1.2rem;
+  }
+
+  .timeline {
+    padding-left: 1.25rem;
+  }
+
+  .timeline-item::before {
+    left: -1.25rem;
+  }
+
+  .filter-bar {
+    gap: 0.45rem;
+  }
+
+  .filter-btn {
+    font-size: 0.78rem;
+    padding: 0.45rem 0.8rem;
+  }
+
+  .placeholder-note {
+    font-size: 0.7rem;
+    max-width: 100%;
+    white-space: normal;
+  }
+
+  .back-to-top {
+    right: 1rem;
+    bottom: calc(1rem + env(safe-area-inset-bottom));
+    width: 40px;
+    height: 40px;
+  }
+
+  .modal {
+    padding: 0.75rem;
+  }
+
+  .modal-dialog {
+    max-height: 92dvh;
+  }
+}
+
+/* Ultra-Small Phones (<= 380px) */
+@media (max-width: 380px) {
+  .brand-sub {
+    display: none;
+  }
+
+  .dossier-meta {
+    grid-template-columns: 1fr;
+  }
+
+  .logo-strip {
+    grid-template-columns: 1fr;
   }
 }
 

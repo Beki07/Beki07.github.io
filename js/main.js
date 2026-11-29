@@ -81,7 +81,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     window.addEventListener("resize", () => {
-      if (window.innerWidth > 1060) {
+      if (window.innerWidth > 1120) {
         setMobileMenu(false);
       }
     });
