@@ -236,6 +236,178 @@ document.addEventListener("DOMContentLoaded", () => {
   setupFilterGroup("[data-cert-filter]", ".cert-card", "certFilter", "certCategory");
 
   /* ========================================================================
+     360° INTERACTIVE STORY EXPLORER
+  ======================================================================== */
+  const storyPills = Array.from(document.querySelectorAll("[data-story-index]"));
+  const storyPanels = Array.from(document.querySelectorAll("[data-story-panel]"));
+  const storyPrev = document.getElementById("storyPrev");
+  const storyNext = document.getElementById("storyNext");
+  const storyCounter = document.getElementById("storyCounter");
+
+  if (storyPills.length > 0 && storyPanels.length > 0) {
+    let activeStory = 0;
+
+    function setStoryAngle(index) {
+      const total = storyPanels.length;
+      activeStory = ((index % total) + total) % total;
+
+      storyPills.forEach((pill) => {
+        const idx = Number.parseInt(pill.dataset.storyIndex || "0", 10);
+        const active = idx === activeStory;
+        pill.classList.toggle("active", active);
+        pill.setAttribute("aria-selected", String(active));
+      });
+
+      storyPanels.forEach((panel) => {
+        const idx = Number.parseInt(panel.dataset.storyPanel || "0", 10);
+        panel.classList.toggle("active", idx === activeStory);
+      });
+
+      if (storyCounter) {
+        storyCounter.textContent = `ANGLE 0${activeStory + 1} OF 0${total}`;
+      }
+    }
+
+    storyPills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        const idx = Number.parseInt(pill.dataset.storyIndex || "0", 10);
+        setStoryAngle(idx);
+      });
+    });
+
+    storyPrev?.addEventListener("click", () => setStoryAngle(activeStory - 1));
+    storyNext?.addEventListener("click", () => setStoryAngle(activeStory + 1));
+  }
+
+  /* ========================================================================
+     INTERACTIVE INTERNATIONAL TRAJECTORY SELECTOR
+  ======================================================================== */
+  const journeyNodes = Array.from(document.querySelectorAll(".journey-node"));
+  const journeyTargets = Array.from(document.querySelectorAll("#experience .timeline-item"));
+
+  if (journeyNodes.length > 0) {
+    journeyNodes.forEach((node) => {
+      node.addEventListener("click", () => {
+        const targetId = node.dataset.journeyTarget;
+        journeyNodes.forEach((n) => n.classList.toggle("active", n === node));
+        journeyTargets.forEach((item) => {
+          item.classList.toggle("is-highlighted", item.id === targetId);
+        });
+        const targetEl = targetId ? document.getElementById(targetId) : null;
+        targetEl?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+    });
+  }
+
+  /* ========================================================================
+     INTERACTIVE SOFTWARE TOOL INSPECTOR
+  ======================================================================== */
+  const toolTiles = Array.from(document.querySelectorAll(".logo-tile.is-clickable"));
+  const skillUsageTitle = document.getElementById("skillUsageTitle");
+  const skillUsageText = document.getElementById("skillUsageText");
+  const skillUsageLink = document.getElementById("skillUsageLink");
+
+  if (toolTiles.length > 0 && skillUsageTitle && skillUsageText && skillUsageLink) {
+    toolTiles.forEach((tile) => {
+      tile.addEventListener("click", () => {
+        toolTiles.forEach((t) => t.classList.toggle("active", t === tile));
+        skillUsageTitle.textContent = tile.dataset.toolName || "";
+        skillUsageText.textContent = tile.dataset.toolUsage || "";
+        skillUsageLink.setAttribute("href", tile.dataset.toolHref || "#projects");
+      });
+    });
+  }
+
+  /* ========================================================================
+     PROJECT QUICK-BRIEFING INTERACTIVE MODAL
+  ======================================================================== */
+  const projectModal = document.getElementById("projectModal");
+  const projectModalTitle = document.getElementById("projectModalTitle");
+  const projectModalPeriod = document.getElementById("projectModalPeriod");
+  const projectModalObjective = document.getElementById("projectModalObjective");
+  const projectModalContribution = document.getElementById("projectModalContribution");
+  const projectModalTools = document.getElementById("projectModalTools");
+  const projectModalMediaGrid = document.getElementById("projectModalMediaGrid");
+  const projectModalFullLink = document.getElementById("projectModalFullLink");
+  const projectModalClose = document.getElementById("projectModalClose");
+  const previewTabBtns = Array.from(document.querySelectorAll("[data-preview-tab]"));
+  const previewPanels = Array.from(document.querySelectorAll("[data-preview-panel]"));
+  let lastProjectTrigger = null;
+
+  function setPreviewTab(name) {
+    previewTabBtns.forEach((btn) => {
+      const active = btn.dataset.previewTab === name;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-selected", String(active));
+    });
+    previewPanels.forEach((panel) => {
+      panel.classList.toggle("active", panel.dataset.previewPanel === name);
+    });
+  }
+
+  function closeProjectModal() {
+    if (!projectModal) return;
+    projectModal.classList.remove("open");
+    projectModal.setAttribute("aria-hidden", "true");
+    if (lastProjectTrigger) {
+      lastProjectTrigger.focus();
+      lastProjectTrigger = null;
+    }
+  }
+
+  if (projectModal && projectModalTitle) {
+    previewTabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setPreviewTab(btn.dataset.previewTab || "overview");
+      });
+    });
+
+    document.querySelectorAll(".project-preview-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        lastProjectTrigger = btn;
+        projectModalTitle.textContent = btn.dataset.previewTitle || "Project Briefing";
+        if (projectModalPeriod) projectModalPeriod.textContent = btn.dataset.previewPeriod || "";
+        if (projectModalObjective) projectModalObjective.textContent = btn.dataset.previewObjective || "";
+        if (projectModalContribution) projectModalContribution.textContent = btn.dataset.previewContribution || "";
+        if (projectModalTools) projectModalTools.textContent = btn.dataset.previewTools || "";
+        if (projectModalFullLink) projectModalFullLink.setAttribute("href", btn.dataset.previewHref || "#projects");
+
+        if (projectModalMediaGrid) {
+          projectModalMediaGrid.textContent = "";
+          const slots = (btn.dataset.previewMedia || "").split("|").map((s) => s.trim()).filter(Boolean);
+          slots.forEach((slotText) => {
+            const box = document.createElement("div");
+            box.className = "media-slot";
+            const icon = document.createElement("i");
+            icon.className = "fas fa-image";
+            icon.setAttribute("aria-hidden", "true");
+            const title = document.createElement("span");
+            title.className = "media-slot-title";
+            title.textContent = slotText;
+            const hint = document.createElement("span");
+            hint.className = "media-slot-hint";
+            hint.textContent = "[PLACEHOLDER: Image ready to upload in full case study]";
+            box.append(icon, title, hint);
+            projectModalMediaGrid.appendChild(box);
+          });
+        }
+
+        setPreviewTab("overview");
+        projectModal.classList.add("open");
+        projectModal.setAttribute("aria-hidden", "false");
+        projectModalClose?.focus();
+      });
+    });
+
+    projectModalClose?.addEventListener("click", closeProjectModal);
+    projectModal.addEventListener("click", (event) => {
+      if (event.target === projectModal) {
+        closeProjectModal();
+      }
+    });
+  }
+
+  /* ========================================================================
      CERTIFICATE LIGHTBOX MODAL
   ======================================================================== */
   const certModal = document.getElementById("certModal");
@@ -283,6 +455,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (event.key === "Escape") {
       if (certModal?.classList.contains("open")) {
         closeCertModal();
+      }
+      if (projectModal?.classList.contains("open")) {
+        closeProjectModal();
       }
       if (mobileDrawer?.classList.contains("open")) {
         setMobileMenu(false);

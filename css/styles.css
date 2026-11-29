@@ -1690,6 +1690,405 @@ ul {
 }
 
 /* ==========================================================================
+   360° INTERACTIVE STORY EXPLORER & VIDEO INTRO SLOT
+   ========================================================================== */
+
+.story-explorer {
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(16px);
+  overflow: hidden;
+}
+
+.story-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 1.15rem 1.35rem;
+  border-bottom: 1px solid var(--border-subtle);
+  background: rgba(5, 10, 20, 0.35);
+}
+
+[data-theme="light"] .story-nav {
+  background: rgba(234, 240, 250, 0.7);
+}
+
+.story-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.52rem 0.95rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  transition: all var(--transition);
+}
+
+.story-pill:hover {
+  border-color: var(--accent-blue);
+  color: var(--text-primary);
+}
+
+.story-pill.active {
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+  border-color: transparent;
+  color: #050a14;
+  font-weight: 600;
+}
+
+[data-theme="light"] .story-pill.active {
+  background: linear-gradient(135deg, #1d5fd6, #0284c7);
+  color: #ffffff;
+}
+
+.story-stage {
+  padding: 1.75rem;
+}
+
+.story-panel {
+  display: none;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 1.75rem;
+  align-items: center;
+  animation: panelFadeIn 0.32s ease;
+}
+
+.story-panel.active {
+  display: grid;
+}
+
+@keyframes panelFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.story-panel-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.story-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.video-slot {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--border-strong);
+  background: radial-gradient(circle at 50% 35%, rgba(56, 189, 248, 0.16), rgba(6, 12, 26, 0.92));
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.75rem;
+}
+
+.video-play-badge {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--accent-blue-soft);
+  border: 1px solid var(--accent-blue);
+  color: var(--accent-blue);
+  display: grid;
+  place-items: center;
+  font-size: 1.2rem;
+}
+
+/* ==========================================================================
+   INTERACTIVE MEDIA GALLERIES (PROJECTS & INTERNSHIP)
+   ========================================================================== */
+
+.media-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-top: 1rem;
+}
+
+.media-slot {
+  position: relative;
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--placeholder-border);
+  background: rgba(7, 14, 28, 0.45);
+  padding: 1rem 0.85rem;
+  min-height: 115px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.45rem;
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+[data-theme="light"] .media-slot {
+  background: rgba(234, 240, 250, 0.55);
+}
+
+.media-slot:hover {
+  border-color: var(--accent-blue);
+  transform: translateY(-2px);
+}
+
+.media-slot i {
+  font-size: 1.2rem;
+  color: var(--accent-blue);
+}
+
+.media-slot-title {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.media-slot-hint {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.project-thumbs-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+}
+
+.project-thumb-chip {
+  padding: 0.45rem 0.5rem;
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--placeholder-border);
+  background: var(--placeholder-bg);
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  color: var(--placeholder-text);
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+}
+
+/* ==========================================================================
+   INTERACTIVE INTERNATIONAL TRAJECTORY SELECTOR
+   ========================================================================== */
+
+.journey-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.journey-node {
+  text-align: left;
+  padding: 1.1rem 1.25rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  transition: all var(--transition);
+}
+
+.journey-node:hover,
+.journey-node.active {
+  border-color: var(--accent-blue);
+  box-shadow: var(--glow-blue);
+  transform: translateY(-2px);
+}
+
+.journey-node.active {
+  background: var(--accent-blue-soft);
+}
+
+.journey-country {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-bottom: 0.2rem;
+}
+
+.journey-coords {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent-blue);
+}
+
+.timeline-item.is-highlighted {
+  border-color: var(--accent-blue);
+  box-shadow: var(--shadow-md), var(--glow-blue);
+}
+
+/* ==========================================================================
+   INTERACTIVE SOFTWARE SKILLS INSPECTOR
+   ========================================================================== */
+
+.logo-tile.is-clickable {
+  cursor: pointer;
+}
+
+.logo-tile.active {
+  border-color: var(--accent-blue);
+  background: var(--accent-blue-soft);
+  box-shadow: var(--glow-blue);
+}
+
+.skill-usage-banner {
+  margin-top: 1.25rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+/* ==========================================================================
+   TOEFL iBT VERIFIED SCORECARD (ENGLISH SECTION)
+   ========================================================================== */
+
+.lang-card--featured {
+  grid-column: span 2;
+  border-color: var(--border-strong);
+}
+
+.toefl-box {
+  margin-top: 0.75rem;
+  padding: 1rem;
+  border-radius: var(--radius-sm);
+  background: rgba(78, 168, 255, 0.08);
+  border: 1px solid var(--border-strong);
+}
+
+.toefl-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.toefl-scores-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.toefl-subscore {
+  padding: 0.5rem 0.6rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  text-align: center;
+}
+
+.toefl-subscore-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.toefl-subscore-val {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: var(--accent-blue);
+}
+
+/* ==========================================================================
+   RECOMMENDATION LETTERS SECTION
+   ========================================================================== */
+
+.rec-quote {
+  margin: 0.9rem 0 1.15rem;
+  padding-left: 0.9rem;
+  border-left: 2px solid var(--accent-blue);
+  font-style: italic;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.rec-footer {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+/* Interactive Project Quick-Preview Modal Tabs */
+.preview-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  width: 100%;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 0.75rem;
+}
+
+.preview-tab-btn {
+  padding: 0.42rem 0.85rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+}
+
+.preview-tab-btn.active {
+  background: var(--accent-blue);
+  border-color: var(--accent-blue);
+  color: #050a14;
+  font-weight: 600;
+}
+
+[data-theme="light"] .preview-tab-btn.active {
+  color: #ffffff;
+}
+
+.preview-panel {
+  display: none;
+  width: 100%;
+  text-align: left;
+}
+
+.preview-panel.active {
+  display: block;
+}
+
+/* ==========================================================================
    FOOTER & REVEAL ANIMATIONS
    ========================================================================== */
 
@@ -1813,9 +2212,14 @@ ul {
   .about-layout,
   .cv-banner,
   .contact-grid,
-  .case-layout {
+  .case-layout,
+  .story-panel {
     grid-template-columns: 1fr;
     gap: 2.25rem;
+  }
+
+  .lang-card--featured {
+    grid-column: span 1;
   }
 
   .hero-dossier {
@@ -1858,8 +2262,18 @@ ul {
 
   .grid-2,
   .grid-3,
-  .skills-grid {
+  .skills-grid,
+  .journey-bar,
+  .media-gallery-grid {
     grid-template-columns: 1fr;
+  }
+
+  .toefl-scores-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .story-stage {
+    padding: 1.25rem;
   }
 
   .project-meta,
@@ -1985,8 +2399,18 @@ ul {
   .telemetry-strip,
   .case-meta-grid,
   .cert-grid,
-  .lang-grid {
+  .lang-grid,
+  .project-thumbs-strip {
     grid-template-columns: 1fr;
+  }
+
+  .story-nav {
+    padding: 0.85rem;
+  }
+
+  .story-pill {
+    font-size: 0.7rem;
+    padding: 0.42rem 0.75rem;
   }
 
   .logo-strip {
